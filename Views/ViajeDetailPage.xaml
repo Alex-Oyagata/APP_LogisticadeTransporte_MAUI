@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:APP_LogisticadeTransporte_MAUI.ViewModels"
+             xmlns:models="clr-namespace:APP_LogisticadeTransporte_MAUI.Models"
+             x:Class="APP_LogisticadeTransporte_MAUI.Views.ViajeDetailPage"
+             Title="Detalle del Viaje">
+    <Grid RowDefinitions="Auto, Auto, *">
+        <!-- Detalles del Maestro (Viaje) -->
+        <Frame Grid.Row="0" Margin="10" Padding="15" BackgroundColor="#F0F8FF" BorderColor="LightBlue">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="{Binding Viaje.CodigoViaje}" FontAttributes="Bold" FontSize="20" />
+                <Label Text="{Binding Viaje.Conductor, StringFormat='Conductor: {0}'}" />
+                <Label Text="{Binding Viaje.Vehiculo, StringFormat='Vehículo: {0}'}" />
+                <Label Text="{Binding Viaje.Estado, StringFormat='Estado: {0}'}" FontAttributes="Bold" TextColor="DarkBlue" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <Button Grid.Row="1" Text="Añadir Parada" Command="{Binding AddParadaCommand}" Margin="10,0" />
+
+        <!-- Detalles del Detalle (Paradas) -->
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Paradas}" SelectionMode="None" Margin="10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Parada">
+                    <Frame Margin="0,5" Padding="10" BorderColor="LightGray">
+                        <Grid RowDefinitions="Auto, Auto, Auto" ColumnDefinitions="*, Auto">
+                            <Label Grid.Row="0" Grid.Column="0" Text="{Binding Cliente}" FontAttributes="Bold" FontSize="16" />
+                            <Label Grid.Row="1" Grid.Column="0" Text="{Binding Direccion, StringFormat='Dirección: {0}'}" FontSize="14" />
+                            <Label Grid.Row="2" Grid.Column="0" Text="{Binding EstadoEntrega, StringFormat='Estado: {0}'}" FontSize="14" TextColor="DarkGreen" />
+                            
+                            <HorizontalStackLayout Grid.Row="0" Grid.RowSpan="3" Grid.Column="1" Spacing="5" VerticalOptions="Center">
+                                <Button Text="Editar" Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ViajeDetailViewModel}}, Path=EditParadaCommand}" CommandParameter="{Binding .}" Padding="5,0" />
+                                <Button Text="X" TextColor="White" BackgroundColor="Red" Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ViajeDetailViewModel}}, Path=DeleteParadaCommand}" CommandParameter="{Binding .}" Padding="5,0"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <Label Text="No hay paradas registradas." HorizontalOptions="Center" VerticalOptions="Center" TextColor="Gray" />
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

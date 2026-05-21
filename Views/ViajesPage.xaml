@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:APP_LogisticadeTransporte_MAUI.ViewModels"
+             xmlns:models="clr-namespace:APP_LogisticadeTransporte_MAUI.Models"
+             x:Class="APP_LogisticadeTransporte_MAUI.Views.ViajesPage"
+             Title="Viajes">
+    <Grid RowDefinitions="Auto, *">
+        <!-- Filtro -->
+        <HorizontalStackLayout Grid.Row="0" Padding="10" Spacing="10" VerticalOptions="Center">
+            <Label Text="Filtrar por estado:" VerticalOptions="Center" />
+            <Picker SelectedItem="{Binding FiltroEstado}" WidthRequest="150">
+                <Picker.Items>
+                    <x:String>Todos</x:String>
+                    <x:String>Pendiente</x:String>
+                    <x:String>En Ruta</x:String>
+                    <x:String>Completado</x:String>
+                </Picker.Items>
+            </Picker>
+        </HorizontalStackLayout>
+
+        <!-- Lista de Viajes -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Viajes}" SelectionMode="None" Margin="10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Viaje">
+                    <Frame Margin="0,5" Padding="10" BorderColor="LightGray" HasShadow="True">
+                        <Grid RowDefinitions="Auto, Auto, Auto" ColumnDefinitions="*, Auto">
+                            <Label Grid.Row="0" Grid.Column="0" Text="{Binding CodigoViaje}" FontAttributes="Bold" FontSize="18" />
+                            <Label Grid.Row="1" Grid.Column="0" Text="{Binding Conductor, StringFormat='Conductor: {0}'}" FontSize="14" TextColor="Gray"/>
+                            <Label Grid.Row="2" Grid.Column="0" Text="{Binding Estado, StringFormat='Estado: {0}'}" FontSize="14" TextColor="DarkBlue"/>
+                            
+                            <HorizontalStackLayout Grid.Row="0" Grid.RowSpan="3" Grid.Column="1" Spacing="5" VerticalOptions="Center">
+                                <Button Text="Ver" Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ViajesViewModel}}, Path=GoToDetailsCommand}" CommandParameter="{Binding .}" Padding="5,0"/>
+                                <Button Text="Editar" Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ViajesViewModel}}, Path=EditViajeCommand}" CommandParameter="{Binding .}" Padding="5,0" />
+                                <Button Text="X" TextColor="White" BackgroundColor="Red" Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ViajesViewModel}}, Path=DeleteViajeCommand}" CommandParameter="{Binding .}" Padding="5,0"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Botón FLotante -->
+        <Button Grid.Row="1" Text="+" Command="{Binding AddViajeCommand}" HorizontalOptions="End" VerticalOptions="End" Margin="20" WidthRequest="60" HeightRequest="60" CornerRadius="30" FontSize="24"/>
+    </Grid>
+</ContentPage>

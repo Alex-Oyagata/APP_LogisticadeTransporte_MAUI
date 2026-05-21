@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:APP_LogisticadeTransporte_MAUI.ViewModels"
+             x:Class="APP_LogisticadeTransporte_MAUI.Views.ViajeEditPage"
+             Title="Editar Viaje">
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Código de Viaje" FontAttributes="Bold" />
+        <Entry Text="{Binding Viaje.CodigoViaje}" Placeholder="Ingrese código" />
+
+        <Label Text="Conductor" FontAttributes="Bold" />
+        <Entry Text="{Binding Viaje.Conductor}" Placeholder="Nombre del conductor" />
+
+        <Label Text="Vehículo" FontAttributes="Bold" />
+        <Entry Text="{Binding Viaje.Vehiculo}" Placeholder="Placa o ID del vehículo" />
+
+        <Label Text="Fecha de Inicio" FontAttributes="Bold" />
+        <DatePicker Date="{Binding Viaje.FechaInicio}" />
+
+        <Label Text="Estado" FontAttributes="Bold" />
+        <Picker SelectedItem="{Binding Viaje.Estado}">
+            <Picker.Items>
+                <x:String>Pendiente</x:String>
+                <x:String>En Ruta</x:String>
+                <x:String>Completado</x:String>
+            </Picker.Items>
+        </Picker>
+
+        <Button Text="Guardar" Command="{Binding SaveCommand}" Margin="0,20,0,0" />
+    </VerticalStackLayout>
+</ContentPage>

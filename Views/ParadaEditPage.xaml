@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:APP_LogisticadeTransporte_MAUI.ViewModels"
+             x:Class="APP_LogisticadeTransporte_MAUI.Views.ParadaEditPage"
+             Title="Editar Parada">
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Cliente" FontAttributes="Bold" />
+        <Entry Text="{Binding Parada.Cliente}" Placeholder="Nombre del cliente" />
+
+        <Label Text="Dirección" FontAttributes="Bold" />
+        <Entry Text="{Binding Parada.Direccion}" Placeholder="Dirección de entrega" />
+
+        <Label Text="Hora Estimada" FontAttributes="Bold" />
+        <DatePicker Date="{Binding Parada.HoraEstimada}" />
+
+        <Label Text="Estado de Entrega" FontAttributes="Bold" />
+        <Picker SelectedItem="{Binding Parada.EstadoEntrega}">
+            <Picker.Items>
+                <x:String>Pendiente</x:String>
+                <x:String>Entregado</x:String>
+                <x:String>Novedad</x:String>
+            </Picker.Items>
+        </Picker>
+
+        <Button Text="Guardar" Command="{Binding SaveCommand}" Margin="0,20,0,0" />
+    </VerticalStackLayout>
+</ContentPage>
