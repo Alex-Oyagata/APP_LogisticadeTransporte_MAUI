@@ -24,6 +24,9 @@ Requerimientos de la Aplicación:
   * Vista de Detalle: Al seleccionar un viaje, debe abrir una pantalla que muestre los datos de las paradas de ese viaje.
 
   Evidencia de Ejecucion:
+  
+  <img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/e71bca71-231e-4aa5-a3c2-5c7fc8487df5" />
+
   lista de viajes, con sus respectivos botones crud:
   
   <img width="442" height="836" alt="image" src="https://github.com/user-attachments/assets/1f9445ce-a7bf-43e4-8962-600c42cb7051" />
